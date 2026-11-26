@@ -22,7 +22,7 @@ Shapes follow from the same picture: \((m\times n)(n\times p)=m\times p\). The i
 
 <figure markdown>
 ![An F shape transformed by a rotation then a shear, and by the shear then the rotation, giving different results](../../assets/figures/d01-composition.svg)
-<figcaption>\(R\) rotates by 90° and \(S\) shears. \(RS\mathbf{x}\) (shear first) and \(SR\mathbf{x}\) (rotate first) are different shapes, so \(RS\neq SR\).</figcaption>
+<figcaption markdown="span">\(R\) rotates by 90° and \(S\) shears. \(RS\mathbf{x}\) (shear first) and \(SR\mathbf{x}\) (rotate first) are different shapes, so \(RS\neq SR\).</figcaption>
 </figure>
 
 ## Associative, not commutative

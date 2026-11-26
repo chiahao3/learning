@@ -36,7 +36,7 @@ Put the basis vectors as the columns of a square matrix \(B=[\mathbf{b}_1\ \cdot
 
 <figure markdown>
 ![The same vector x drawn on a standard grid and on a skewed grid, with its coordinates in each](../../assets/figures/d01-two-bases.svg)
-<figcaption>One vector, two bases. The arrow never moves; its coordinates change from (2, 1.5) on the square grid to other numbers on the skewed grid.</figcaption>
+<figcaption markdown="span">One vector, two bases. The arrow never moves; its coordinates change from (2, 1.5) on the square grid to other numbers on the skewed grid.</figcaption>
 </figure>
 
 <div class="widget" data-widget="basis"></div>

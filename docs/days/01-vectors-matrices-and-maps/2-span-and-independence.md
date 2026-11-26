@@ -27,7 +27,7 @@ Independence is exactly what makes coefficients unique. If \(\sum c_i\mathbf{v}_
 
 <figure markdown>
 ![Three panels: two independent vectors spanning the plane, two parallel vectors spanning only a line, and three vectors in the plane where the third is a combination of the first two](../../assets/figures/d01-span.svg)
-<figcaption>Independent vectors fill the plane; parallel vectors only fill a line. Any third vector in the plane is a combination of two independent ones, so three vectors in ℝ² are always dependent.</figcaption>
+<figcaption markdown="span">Independent vectors fill the plane; parallel vectors only fill a line. Any third vector in the plane is a combination of two independent ones, so three vectors in ℝ² are always dependent.</figcaption>
 </figure>
 
 ## A counting rule

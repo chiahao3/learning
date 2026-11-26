@@ -26,7 +26,7 @@ So if you stack the images \(T\mathbf{e}_j\) as columns, \(A=[\,T\mathbf{e}_1\ \
 
 <figure markdown>
 ![A grid and the unit square before and after a 2 by 2 matrix; the images of e1 and e2 are the two columns](../../assets/figures/d01-matrix-columns.svg)
-<figcaption>The matrix \(\begin{bmatrix}1.5&0.6\\0.4&1.2\end{bmatrix}\): its first column is where \(\mathbf{e}_1\) lands, its second where \(\mathbf{e}_2\) lands. Grid lines stay straight, parallel and evenly spaced, and the origin stays put.</figcaption>
+<figcaption markdown="span">The matrix \(\begin{bmatrix}1.5&0.6\\0.4&1.2\end{bmatrix}\): its first column is where \(\mathbf{e}_1\) lands, its second where \(\mathbf{e}_2\) lands. Grid lines stay straight, parallel and evenly spaced, and the origin stays put.</figcaption>
 </figure>
 
 ## Two ways to read a matrix times a vector
@@ -51,7 +51,7 @@ You will almost never form these matrices explicitly, since they would be enormo
 | Discrete Fourier transform | yes | the DFT matrix (Day 05) |
 | Convolution with a fixed kernel | yes | a circulant matrix (Day 05) |
 | Free-space propagation of a wave by a fixed distance | yes | \(F^{-1}\operatorname{diag}(H)F\) |
-| Intensity \(|\psi|^2\), phase \(\arg\psi\), thresholding | no | none |
+| Intensity \(\lvert\psi\rvert^2\), phase \(\arg\psi\), thresholding | no | none |
 | Adding a constant background | no (affine) | a matrix plus an offset |
 
 The last row is worth remembering: "linear plus a constant" is **affine**, not linear, because it moves the origin [[1]](#r1)[[3]](#r3). The intensity row is why phase retrieval is hard: in a typical optical model everything up to the field at the sensor is linear, and only the final measurement \(|\cdot|^2\) is not.

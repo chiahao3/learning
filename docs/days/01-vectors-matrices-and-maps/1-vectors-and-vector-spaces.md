@@ -18,7 +18,7 @@ The standard examples are \(\mathbb{R}^n\) and \(\mathbb{C}^n\), lists of \(n\) 
 
 <figure markdown>
 ![A 4 by 4 grayscale image with its pixel values, and the same values drawn as a bar chart of 16 entries](../../assets/figures/d01-image-as-vector.svg)
-<figcaption>An image is a vector. Laying the rows end to end ("flattening") turns a 4×4 image into a vector in ℝ¹⁶. The 2D shape matters for display, not for the algebra.</figcaption>
+<figcaption markdown="span">An image is a vector. Laying the rows end to end ("flattening") turns a 4×4 image into a vector in ℝ¹⁶. The 2D shape matters for display, not for the algebra.</figcaption>
 </figure>
 
 Flattening needs a fixed order. NumPy and PyTorch store arrays row by row by default, so `x.reshape(-1)` lays rows end to end, as in the figure. Any fixed order works, as long as you use the same one everywhere.
