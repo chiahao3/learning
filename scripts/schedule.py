@@ -6,102 +6,139 @@ A day links once its folder docs/days/<slug>/index.md exists.
 
 Run:  python scripts/schedule.py
 """
+from datetime import date, timedelta
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
-# (iso date, label, day title, slug without number, [five lesson titles]).
-# Day numbers and folder names (NN-slug) are assigned in order.
-_WEEKS = [
-    ("Week 1 · Linear algebra (Fri Nov 27 to Fri Dec 4)", [
-        ("2026-11-27", "Fri Nov 27", "Vectors, matrices and linear maps", "vectors-matrices-and-maps",
+# Parts of the track: (title, [(day title, slug without number, [five lesson titles]), ...]).
+# One day per calendar day from START. Day numbers, dates and folder names (NN-slug)
+# are assigned in order.
+START = date(2026, 11, 27)
+
+_PARTS = [
+    ("Linear algebra", [
+        ("Vectors, matrices and linear maps", "vectors-matrices-and-maps",
          ["Vectors and vector spaces", "Linear combinations, span and independence", "Basis, coordinates and dimension",
           "Matrices as linear transformations", "Matrix multiplication as composition"]),
-        ("2026-11-30", "Mon Nov 30", "Rank, subspaces, inverses and determinants", "rank-subspaces-inverses",
-         ["Column space, null space and solving Ax = b", "Rank and the rank–nullity theorem", "The four fundamental subspaces",
+        ("Solving Ax = b: elimination and LU", "elimination-and-lu",
+         ["Linear systems: row and column pictures", "Gaussian elimination", "LU factorization",
+          "Pivoting and when elimination fails", "The cost of solving, and reusing a factorization"]),
+        ("Rank, subspaces, inverses and determinants", "rank-subspaces-inverses",
+         ["Column space, null space and solution sets", "Rank and the rank–nullity theorem", "The four fundamental subspaces",
           "Inverses and when they exist", "Determinants as volume scaling"]),
-        ("2026-12-01", "Tue Dec 1", "Change of basis, geometry and operators", "basis-geometry-operators",
-         ["Change of basis and similar matrices", "Inner products, norms and orthogonality", "Orthonormal bases, Gram–Schmidt and QR",
-          "Projections and least squares", "Operators and adjoints"]),
-        ("2026-12-02", "Wed Dec 2", "Eigenvalues and the SVD", "eigen-and-svd",
+        ("Inner products, orthogonality and least squares", "orthogonality-and-least-squares",
+         ["Inner products, norms and angles", "Orthogonal complements", "Orthonormal bases, Gram–Schmidt and QR",
+          "Projections", "Least squares"]),
+        ("Change of basis and operators", "change-of-basis-and-operators",
+         ["Change of basis and similar matrices", "Dual bases and the reciprocal lattice", "Adjoints",
+          "Orthogonal and unitary operators", "Operators on function spaces"]),
+        ("Eigenvalues and the SVD", "eigen-and-svd",
          ["Eigenvalues and eigenvectors", "Diagonalization, powers and power iteration", "Symmetric matrices and the spectral theorem",
           "The SVD: rotate, stretch, rotate", "The SVD, pseudoinverse and conditioning"]),
-        ("2026-12-03", "Thu Dec 3", "Low rank and Fourier", "low-rank-and-fourier",
+        ("Low rank and Fourier", "low-rank-and-fourier",
          ["Low-rank approximation and Eckart–Young", "PCA and denoising", "The DFT as a matrix",
-          "Circulant matrices and the convolution theorem", "Imaging as a chain of linear operators"]),
-        ("2026-12-04", "Fri Dec 4", "Numerical linear algebra in practice", "numerical-linear-algebra",
+          "Circulant matrices and the convolution theorem", "Linear inverse problems and regularization"]),
+        ("Numerical linear algebra in practice", "numerical-linear-algebra",
          ["Floating point and conditioning in practice", "Iterative solvers and Krylov methods", "Sparse and structured matrices",
           "Tensors, einsum and batching", "Jacobians, JVPs and VJPs"]),
     ]),
-    ("Week 2 · Algorithms and hardware", [
-        ("2026-12-07", "Mon Dec 7", "Complexity and divide and conquer, up to the FFT", "complexity-and-the-fft",
+    ("Algorithms and hardware", [
+        ("Complexity and divide and conquer, up to the FFT", "complexity-and-the-fft",
          ["Cost models and big-O", "Recurrences and the master theorem", "Divide and conquer", "The Cooley–Tukey FFT", "FFTs in practice"]),
-        ("2026-12-08", "Tue Dec 8", "Graphs and dynamic programming", "graphs-and-dynamic-programming",
+        ("Graphs and dynamic programming", "graphs-and-dynamic-programming",
          ["Graphs and their representations", "Breadth- and depth-first search", "Shortest paths and priority queues",
-          "Dynamic programming", "Applications: phase unwrapping and Viterbi"]),
-        ("2026-12-09", "Wed Dec 9", "GPU architecture", "gpu-architecture",
+          "Dynamic programming", "Applications: sequence alignment and Viterbi"]),
+        ("Data structures and randomized algorithms", "data-structures-and-randomized",
+         ["Sorting and its lower bound", "Hash tables", "Trees and heaps", "Randomized algorithms and sketching",
+          "Nearest-neighbor search"]),
+        ("GPU architecture", "gpu-architecture",
          ["CPU vs GPU design", "SMs, warps and SIMT", "The memory hierarchy", "Tensor cores and number formats", "Multi-GPU and interconnects"]),
-        ("2026-12-10", "Thu Dec 10", "Roofline and real constraints", "roofline-and-constraints",
+        ("Roofline and real constraints", "roofline-and-constraints",
          ["Arithmetic intensity", "The roofline model", "Occupancy and latency hiding", "Memory capacity and what fills it",
           "Case study: profiling a training step"]),
-        ("2026-12-11", "Fri Dec 11", "Kernels, frameworks and engineering", "kernels-and-frameworks",
-         ["The CUDA programming model", "Triton: block-level kernels", "PyTorch eager and torch.compile",
-          "JAX: tracing, jit and XLA", "Software engineering for research code"]),
+        ("Writing kernels: CUDA and Triton", "cuda-and-triton",
+         ["The CUDA programming model", "Coalescing and shared memory", "A tiled matrix multiply",
+          "Triton: block-level kernels", "Profiling kernels"]),
+        ("Frameworks and engineering", "frameworks-and-engineering",
+         ["PyTorch eager mode and autograd internals", "torch.compile", "JAX: tracing, jit and XLA",
+          "Distributed training basics", "Software engineering for research code"]),
     ]),
-    ("Week 3 · ML foundations", [
-        ("2026-12-14", "Mon Dec 14", "Backprop and optimizers", "backprop-and-optimizers",
+    ("ML foundations", [
+        ("Learning as optimization", "learning-as-optimization",
+         ["Losses and maximum likelihood", "Linear and logistic regression", "Gradient descent and conditioning",
+          "Convexity, and what breaks without it", "Priors as regularizers"]),
+        ("Backprop and optimizers", "backprop-and-optimizers",
          ["Forward- and reverse-mode autodiff", "Computational graphs and backprop", "SGD and momentum", "Adam and its relatives",
           "Learning-rate schedules"]),
-        ("2026-12-15", "Tue Dec 15", "Generalization", "generalization",
+        ("Generalization", "generalization",
          ["Bias, variance and the classical picture", "Regularization", "Double descent", "Implicit bias of SGD",
           "Validation, augmentation and leakage"]),
-        ("2026-12-16", "Wed Dec 16", "Convolutional networks", "convolutional-networks",
+        ("Convolutional networks", "convolutional-networks",
          ["The convolution layer", "Equivariance and pooling", "Receptive fields", "Residual networks", "U-Nets"]),
-        ("2026-12-17", "Thu Dec 17", "Attention and transformers", "attention-and-transformers",
+        ("Attention and transformers", "attention-and-transformers",
          ["Attention as soft lookup", "Multi-head attention and positional encoding", "The transformer block",
           "Vision transformers", "The cost of context"]),
-        ("2026-12-18", "Fri Dec 18", "Scaling", "scaling",
+        ("Representations and generative basics", "representations-and-generative-basics",
+         ["Autoencoders and VAEs", "Contrastive learning", "Score functions and denoising",
+          "Diffusion recap: SDE and ODE views", "Evaluating generative models"]),
+        ("Scaling", "scaling",
          ["Scaling laws", "Compute-optimal training", "Data as the bottleneck", "Inference-time compute", "What scaling does not fix"]),
     ]),
-    ("Week 4 · Beyond diffusion", [
-        ("2026-12-21", "Mon Dec 21", "Flow matching", "flow-matching",
+    ("Beyond diffusion", [
+        ("Flow matching", "flow-matching",
          ["Continuous normalizing flows", "Probability paths", "Conditional flow matching", "Diffusion as a special case",
           "Training and sampling in practice"]),
-        ("2026-12-22", "Tue Dec 22", "Rectified flow", "rectified-flow",
+        ("Rectified flow and optimal transport", "rectified-flow",
          ["Straight paths", "Reflow", "Links to optimal transport", "Few-step sampling", "Rectified flow in large models"]),
-        ("2026-12-23", "Wed Dec 23", "Consistency models and distillation", "consistency-and-distillation",
+        ("Consistency models and distillation", "consistency-and-distillation",
          ["Consistency models", "Consistency training vs distillation", "Progressive distillation",
           "Shortcut and mean-flow models", "Adversarial distillation"]),
-        ("2026-12-24", "Thu Dec 24", "Latent generation", "latent-generation",
-         ["Autoencoders and VAEs", "Latent diffusion", "Diffusion and flow transformers", "Tokenizers for images and video",
+        ("Latent generation", "latent-generation",
+         ["Why generate in a latent space", "Latent diffusion", "Diffusion and flow transformers", "Tokenizers for images and video",
           "Choosing a latent space"]),
-        ("2026-12-25", "Fri Dec 25", "Discrete generation", "discrete-generation",
+        ("Discrete generation", "discrete-generation",
          ["Generating discrete data", "Masked diffusion", "Discrete flow matching", "Diffusion language models",
           "Compared with autoregression"]),
+        ("Guidance and conditioning", "guidance-and-conditioning",
+         ["Classifier and classifier-free guidance", "Conditioning mechanisms", "Guidance for flows",
+          "Posterior sampling for inverse problems", "Reward fine-tuning"]),
+        ("Generators in practice", "generators-in-practice",
+         ["Samplers and ODE solvers", "Evaluation beyond FID", "Training at scale", "Open models worth studying", "What is still open"]),
     ]),
-    ("Week 5 · World models and applications", [
-        ("2026-12-28", "Mon Dec 28", "Dreamer and model-based RL", "dreamer-and-model-based-rl",
+    ("World models and applications", [
+        ("Dreamer and model-based RL", "dreamer-and-model-based-rl",
          ["Reinforcement learning in one page", "Model-based RL", "Latent dynamics models", "Learning in imagination", "DreamerV3 and after"]),
-        ("2026-12-29", "Tue Dec 29", "JEPA", "jepa",
+        ("JEPA", "jepa",
          ["Self-supervised learning", "Contrastive vs predictive objectives", "I-JEPA", "V-JEPA", "JEPA vs generative world models"]),
-        ("2026-12-30", "Wed Dec 30", "Video world models", "video-world-models",
+        ("Video world models", "video-world-models",
          ["Video generation", "Action conditioning", "Interactive simulators", "Evaluating world models", "Physical consistency"]),
-        ("2026-12-31", "Thu Dec 31", "Applications: robotics, science and inverse problems", "applications",
-         ["Vision-language-action models", "Planning with world models", "Generative models in science",
-          "Inverse problems with flow priors", "Scientific imaging: where this is heading"]),
+        ("World models for planning and robotics", "planning-and-robotics",
+         ["Vision-language-action models", "Planning with world models", "Sim-to-real transfer", "Benchmarks", "Failure modes"]),
+        ("Generative models in science", "generative-models-in-science",
+         ["Molecules and materials", "Weather and climate", "Scientific imaging and inverse problems",
+          "Uncertainty quantification", "Validating against physics"]),
+        ("Synthesis and next steps", "synthesis",
+         ["How the pieces connect", "Reading papers efficiently", "A small project to build", "Open problems", "Where to go next"]),
     ]),
 ]
 
 
+def _fmt(d):
+    return d.strftime("%a %b ") + str(d.day)
+
+
 WEEKS, _n = [], 0
-for _w, _days in _WEEKS:
+for _pi, (_title, _days) in enumerate(_PARTS, 1):
     _rows = []
-    for _iso, _lab, _t, _slug, _ls in _days:
+    for _t, _slug, _ls in _days:
+        d = START + timedelta(days=_n)
         _n += 1
-        _rows.append((f"{_n:02d}", _iso, _lab, _t, f"{_n:02d}-{_slug}", _ls))
-    WEEKS.append((_w, _rows))
+        _rows.append((f"{_n:02d}", d.isoformat(), _fmt(d), _t, f"{_n:02d}-{_slug}", _ls))
+    _label = f"Part {_pi} · {_title} ({_rows[0][2]} to {_rows[-1][2]})"
+    WEEKS.append((_label, _rows))
 
 
 def written(slug):

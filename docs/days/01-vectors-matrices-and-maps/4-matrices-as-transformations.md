@@ -31,14 +31,14 @@ So if you stack the images \(T\mathbf{e}_j\) as columns, \(A=[\,T\mathbf{e}_1\ \
 
 ## Two ways to read a matrix times a vector
 
-- **Column view:** \(A\mathbf{x}\) is a linear combination of the columns of \(A\), with weights \(x_j\). This is the geometric view, and it connects directly to span: the outputs of \(A\) are exactly the span of its columns, the **column space** (Day 02) [[2]](#r2)[[5]](#r5).
+- **Column view:** \(A\mathbf{x}\) is a linear combination of the columns of \(A\), with weights \(x_j\). This is the geometric view, and it connects directly to span: the outputs of \(A\) are exactly the span of its columns, the **column space** (Day 03) [[2]](#r2)[[5]](#r5).
 - **Row view:** entry \(i\) of \(A\mathbf{x}\) is the dot product of row \(i\) with \(\mathbf{x}\). This is how you compute by hand, and it is how each output pixel "measures" the input [[2]](#r2)[[5]](#r5).
 
 The two views give the same numbers; they just group the same \(mn\) multiplications differently. The widget prints both.
 
 <div class="widget" data-widget="transform"></div>
 
-Try "Squash to a line": the whole plane collapses onto one line because the two columns are parallel. That is a matrix whose outputs span only one dimension, the first example of rank deficiency (Day 02).
+Try "Squash to a line": the whole plane collapses onto one line because the two columns are parallel. That is a matrix whose outputs span only one dimension, the first example of rank deficiency (Day 03).
 
 ## Which signal and imaging operations are linear?
 
@@ -48,8 +48,8 @@ You will almost never form these matrices explicitly, since they would be enormo
 |:--|:--|:--|
 | Multiply pointwise by a fixed mask \(\mathbf{m}\) | yes, in \(\mathbf{x}\) | diagonal matrix \(\operatorname{diag}(\mathbf{m})\) |
 | Shift by an integer number of pixels (circularly) | yes | permutation matrix |
-| Discrete Fourier transform | yes | the DFT matrix (Day 05) |
-| Convolution with a fixed kernel | yes | a circulant matrix (Day 05) |
+| Discrete Fourier transform | yes | the DFT matrix (Day 07) |
+| Convolution with a fixed kernel | yes | a circulant matrix (Day 07) |
 | Free-space propagation of a wave by a fixed distance | yes | \(F^{-1}\operatorname{diag}(H)F\) |
 | Intensity \(\lvert\psi\rvert^2\), phase \(\arg\psi\), thresholding | no | none |
 | Adding a constant background | no (affine) | a matrix plus an offset |

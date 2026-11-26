@@ -32,7 +32,7 @@ Put the basis vectors as the columns of a square matrix \(B=[\mathbf{b}_1\ \cdot
 \mathbf{x}=B\,\mathbf{c}, \qquad \mathbf{c}=B^{-1}\mathbf{x}.
 \]
 
-\(B\) is invertible precisely because its columns form a basis; Day 02 makes that precise. Margalit and Rabinoff call \(\mathbf{c}\) the "\(\mathcal{B}\)-coordinates" of \(\mathbf{x}\) and treat the basis as a new coordinate grid laid over the space [[4]](#r4), which is exactly what the widget draws.
+\(B\) is invertible precisely because its columns form a basis; Day 03 makes that precise. Margalit and Rabinoff call \(\mathbf{c}\) the "\(\mathcal{B}\)-coordinates" of \(\mathbf{x}\) and treat the basis as a new coordinate grid laid over the space [[4]](#r4), which is exactly what the widget draws.
 
 <figure markdown>
 ![The same vector x drawn on a standard grid and on a skewed grid, with its coordinates in each](../../assets/figures/d01-two-bases.svg)
@@ -41,15 +41,15 @@ Put the basis vectors as the columns of a square matrix \(B=[\mathbf{b}_1\ \cdot
 
 <div class="widget" data-widget="basis"></div>
 
-Two things to try. First, choose "Orthonormal, rotated": the coordinates now equal the dot products \(\mathbf{b}_i\cdot\mathbf{x}\), which is why orthonormal bases are so convenient (Day 03). Second, choose "Nearly parallel" and nudge \(\mathbf{x}\): the coordinates swing wildly. That basis is technically valid but numerically poor. The "dual basis" checkbox is a preview of Day 03, where it turns out to be the reciprocal lattice.
+Two things to try. First, choose "Orthonormal, rotated": the coordinates now equal the dot products \(\mathbf{b}_i\cdot\mathbf{x}\), which is why orthonormal bases are so convenient (Day 04). Second, choose "Nearly parallel" and nudge \(\mathbf{x}\): the coordinates swing wildly. That basis is technically valid but numerically poor. The "dual basis" checkbox is a preview of Day 05, where it turns out to be the reciprocal lattice.
 
 ## Compare: three bases you already use
 
 | Basis | Adapted to | What becomes simple | Typical use |
 |:--|:--|:--|:--|
 | Pixels (standard basis) | nothing in particular | local operations, masks, positivity | storing and displaying images |
-| Fourier (plane waves) | translation invariance | convolution and propagation become diagonal (Day 05) | filtering, JPEG-style compression, optics and diffraction |
-| Data-adapted (SVD, PCA, modes) | one particular dataset or operator | most energy in a few coordinates (Days 04–05) | PCA, denoising, recommender systems |
+| Fourier (plane waves) | translation invariance | convolution and propagation become diagonal (Day 07) | filtering, JPEG-style compression, optics and diffraction |
+| Data-adapted (SVD, PCA, modes) | one particular dataset or operator | most energy in a few coordinates (Days 06–07) | PCA, denoising, recommender systems |
 
 The first two are fixed in advance; the third is computed from the data, which is why it can be far more compact, and why it costs an SVD to get.
 
@@ -62,7 +62,7 @@ Answer in a few sentences on [Your answers](answers.md#lesson-3).
 
 ## Go deeper
 
-- **Video:** 3Blue1Brown, [Change of basis](https://www.youtube.com/watch?v=P2LTAUO1TdA) (ch. 13); also available as a [text lesson](https://www.3blue1brown.com/lessons/change-of-basis). This previews Day 03.
+- **Video:** 3Blue1Brown, [Change of basis](https://www.youtube.com/watch?v=P2LTAUO1TdA) (ch. 13); also available as a [text lesson](https://www.3blue1brown.com/lessons/change-of-basis). This previews Day 05.
 - **Read:** Margalit and Rabinoff, ["Bases as Coordinate Systems"](https://textbooks.math.gatech.edu/ila/bases-as-coord-systems.html).
 
 ## References

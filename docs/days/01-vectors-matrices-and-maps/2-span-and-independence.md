@@ -36,7 +36,7 @@ In a space spanned by \(n\) vectors, any independent list has at most \(n\) vect
 
 ## How you test it in practice
 
-Put the vectors as the columns of a matrix \(V\). They are independent exactly when \(V\mathbf{c}=\mathbf{0}\) has only the solution \(\mathbf{c}=\mathbf{0}\) [[2]](#r2)[[4]](#r4). Numerically, though, "exactly dependent" almost never happens; what happens is *nearly* dependent, and then small changes in the data make large changes in the coefficients. Day 04 gives the right tool for measuring this (the smallest singular value). For now, the widget shows the symptom: drag \(\mathbf{v}_2\) almost onto the line of \(\mathbf{v}_1\) and the coefficients needed to reach a fixed point blow up.
+Put the vectors as the columns of a matrix \(V\). They are independent exactly when \(V\mathbf{c}=\mathbf{0}\) has only the solution \(\mathbf{c}=\mathbf{0}\) [[2]](#r2)[[4]](#r4). Numerically, though, "exactly dependent" almost never happens; what happens is *nearly* dependent, and then small changes in the data make large changes in the coefficients. Day 06 gives the right tool for measuring this (the smallest singular value). For now, the widget shows the symptom: drag \(\mathbf{v}_2\) almost onto the line of \(\mathbf{v}_1\) and the coefficients needed to reach a fixed point blow up.
 
 ## Compare: redundancy in models
 

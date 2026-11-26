@@ -36,7 +36,7 @@ Two things to try. Pair "Rotate 90°" with "Stretch x by 2" and watch the two re
 
 ## Order of evaluation is a cost, not just a convention
 
-Associativity says \((AB)\mathbf{x}=A(B\mathbf{x})\), but the costs differ hugely. For \(n\times n\) matrices, forming \(AB\) takes about \(n^3\) multiplications, while \(A(B\mathbf{x})\) takes two matrix–vector products, about \(2n^2\). With a chain of many matrices, choosing where to put the parentheses is a genuine optimization problem, and it is one of the classic examples of dynamic programming you will meet in week 2.
+Associativity says \((AB)\mathbf{x}=A(B\mathbf{x})\), but the costs differ hugely. For \(n\times n\) matrices, forming \(AB\) takes about \(n^3\) multiplications, while \(A(B\mathbf{x})\) takes two matrix–vector products, about \(2n^2\). With a chain of many matrices, choosing where to put the parentheses is a genuine optimization problem, and it is one of the classic examples of dynamic programming you will meet in Part 2.
 
 ## Contrast: an imaging model is a composition
 
@@ -52,7 +52,7 @@ blur with a fixed kernel (\(H\)), downsample (\(D\)), then keep only the observe
 (M D H)^{\mathsf T} = H^{\mathsf T} D^{\mathsf T} M^{\mathsf T}.
 \]
 
-This "reverse the chain" rule, \((AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}\), is why backpropagation runs backwards; Day 03 treats adjoints properly. Notice also that nobody ever forms the product as one matrix: each factor is applied as a fast operation (a convolution or FFT, a strided slice, a pointwise mask).
+This "reverse the chain" rule, \((AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}\), is why backpropagation runs backwards; Day 05 treats adjoints properly. Notice also that nobody ever forms the product as one matrix: each factor is applied as a fast operation (a convolution or FFT, a strided slice, a pointwise mask).
 
 | | 2D rotations | 3D rotations |
 |:--|:--|:--|
@@ -70,7 +70,7 @@ Answer in a few sentences on [Your answers](answers.md#lesson-5).
 ## Go deeper
 
 - **Video:** 3Blue1Brown, [Matrix multiplication as composition](https://www.youtube.com/watch?v=XkY2DOUCWMU) (ch. 4, about 10 minutes); also a [text lesson](https://www.3blue1brown.com/lessons/matrix-multiplication).
-- **Read:** Strang §1.4, which also introduces the \(A = CR\) factorization that Day 02 builds on.
+- **Read:** Strang §1.4, which also introduces the \(A = CR\) factorization that Day 03 builds on.
 
 ## References
 

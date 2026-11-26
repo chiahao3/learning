@@ -1,5 +1,5 @@
 site_name: Learning 2026
-site_description: A 25-lesson self-study track through linear algebra, algorithms, ML foundations, and the generative-modeling frontier.
+site_description: A 35-day self-study track through linear algebra, algorithms and GPU hardware, ML foundations, and the generative-modeling frontier.
 site_url: https://chiahao3.github.io/learning/
 repo_url: https://github.com/chiahao3/learning
 repo_name: chiahao3/learning
@@ -70,7 +70,7 @@ extra_javascript:
 nav:
   - Home: index.md
   - Tracker: tracker.md
-  - "Week 1 · Linear algebra (Fri Nov 27 to Fri Dec 4)":
+  - "Part 1 · Linear algebra (Fri Nov 27 to Fri Dec 4)":
       - "Day 01 · Vectors, matrices and linear maps":
           - days/01-vectors-matrices-and-maps/index.md
           - days/01-vectors-matrices-and-maps/1-vectors-and-vector-spaces.md
