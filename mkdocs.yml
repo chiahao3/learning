@@ -1,0 +1,83 @@
+site_name: Learning 2026
+site_description: A 25-lesson self-study track through linear algebra, algorithms, ML foundations, and the generative-modeling frontier.
+site_url: https://chiahao3.github.io/learning/
+repo_url: https://github.com/chiahao3/learning
+repo_name: chiahao3/learning
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - content.code.copy
+    - content.action.edit
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    logo: material/school-outline
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+  - javascripts/common.js
+  - javascripts/progress.js
+  - javascripts/w-imagevec.js
+  - javascripts/w-span.js
+  - javascripts/w-transform.js
+  - javascripts/w-compose.js
+  - javascripts/w-basis.js
+  - javascripts/w-eigen.js
+  - javascripts/w-svd.js
+  - javascripts/w-lowrank.js
+  - javascripts/w-fourier.js
+
+nav:
+  - Home: index.md
+  - Tracker: tracker.md
+  - "Week 1 · Linear algebra (Fri Nov 27 to Fri Dec 4)":
+      - "Day 01 · Vectors, matrices and linear maps":
+          - days/01-vectors-matrices-and-maps/index.md
+          - days/01-vectors-matrices-and-maps/1-vectors-and-vector-spaces.md
+          - days/01-vectors-matrices-and-maps/2-span-and-independence.md
+          - days/01-vectors-matrices-and-maps/3-basis-coordinates-dimension.md
+          - days/01-vectors-matrices-and-maps/4-matrices-as-transformations.md
+          - days/01-vectors-matrices-and-maps/5-multiplication-as-composition.md
+          - "Your answers": days/01-vectors-matrices-and-maps/answers.md
+          - "Q&A and deep dives": days/01-vectors-matrices-and-maps/notes.md
+  - How this site works: about.md
